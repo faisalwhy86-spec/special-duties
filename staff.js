@@ -3,7 +3,7 @@ const endpoint='https://faisal.skillfulredwood512.chatgpt.site';
 const groups=[['leader','مسؤول الدورة'],['deputy','نائب المسؤول'],['supervisor','الإشراف'],['trainer','المدربون']];
 const root=document.getElementById('staff-content');
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
-function avatar(m){if(m?.hasPhoto&&/^[0-9a-f-]{36}$/.test(m.id)){const img=el('img','avatar');img.src=endpoint+'/staff/photo/'+encodeURIComponent(m.id);img.alt=m.name;img.loading='lazy';return img;}const a=el('span','avatar',m?[...m.name.trim()][0]||'✦':'✦');a.setAttribute('aria-hidden','true');return a;}
+function avatar(m){if(m?.hasPhoto&&/^[0-9a-f-]{36}$/.test(m.id)){const img=el('img','avatar');img.src=endpoint+'/staff/photo/'+encodeURIComponent(m.id);img.alt=m.name;img.loading='lazy';if(m.id==='41e6e9cd-a063-4285-9305-37d1d8088b29'||(m.role==='deputy'&&m.name==='محمد بن دهمان'))img.style.objectPosition='22% center';return img;}const a=el('span','avatar',m?[...m.name.trim()][0]||'✦':'✦');a.setAttribute('aria-hidden','true');return a;}
 function render(people){
   const leaders=el('div','leader-grid');root.replaceChildren(leaders);
   for(const [role,title] of groups.slice(0,2)){
